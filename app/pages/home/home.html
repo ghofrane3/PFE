@@ -1,0 +1,90 @@
+<!-- Section Hero/Bannière principale -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Mode & Élégance</h1>
+    <p>Découvrez notre collection exclusive de vêtements</p>
+    <a routerLink="/produits" class="btn-primary">Voir la collection</a>
+  </div>
+</section>
+
+<!-- Section Catégories -->
+<section class="categories">
+  <h2>Nos Catégories</h2>
+  <div class="categories-grid">
+    @for (categorie of categories; track categorie.nom) {
+      <div class="category-card">
+        <div class="category-image">
+          <img [src]="categorie.image" [alt]="categorie.nom" onerror="this.src='https://placehold.co/400x300/cccccc/333333?text=Image+non+disponible'">
+        </div>
+        <div class="category-info">
+          <h3>{{ categorie.nom }}</h3>
+          <p>{{ categorie.count }} produits</p>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Section Produits Populaires -->
+<section class="featured-products">
+  <h2>Produits Populaires</h2>
+  <div class="products-grid">
+    @for (produit of produitsPopulaires; track produit.id) {
+      <div class="product-card">
+        <div class="product-image">
+          <img [src]="produit.imageUrl" [alt]="produit.nom" onerror="this.src='https://placehold.co/400x300/cccccc/333333?text=Image+non+disponible'">
+          <span class="stock-badge" [class.in-stock]="produit.enStock" 
+                [class.out-of-stock]="!produit.enStock">
+            {{ produit.enStock ? 'En stock' : 'Rupture' }}
+          </span>
+        </div>
+        <div class="product-info">
+          <h3>{{ produit.nom }}</h3>
+          <p class="description">{{ produit.description }}</p>
+          <div class="price-section">
+            <span class="price">{{ produit.prix }} €</span>
+          </div>
+          <button class="btn-view" (click)="voirProduit(produit.id)">Voir le produit</button>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Section Promotions -->
+@if (produitsPromo.length > 0) {
+  <section class="promotions">
+    <div class="promo-header">
+      <h2>Promotions Spéciales</h2>
+      <p>Jusqu'à -20%</p>
+    </div>
+    <div class="products-grid">
+      @for (produit of produitsPromo; track produit.id) {
+        <div class="product-card">
+          <div class="product-image">
+            <img [src]="produit.imageUrl" [alt]="produit.nom" onerror="this.src='https://placehold.co/400x300/cccccc/333333?text=Image+non+disponible'">
+            <span class="promo-badge">-20%</span>
+          </div>
+          <div class="product-info">
+            <h3>{{ produit.nom }}</h3>
+            <div class="price-section">
+              <span class="old-price">{{ produit.prix }} €</span>
+              <span class="new-price">{{ getPrixPromo(produit.prix) }} €</span>
+            </div>
+            <button class="btn-primary" (click)="voirProduit(produit.id)">Acheter maintenant</button>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+}
+
+<!-- Section Newsletter -->
+<section class="newsletter">
+  <h2>Restez informé</h2>
+  <p>Inscrivez-vous pour recevoir nos offres exclusives</p>
+  <form class="newsletter-form" (submit)="$event.preventDefault()">
+    <input type="email" placeholder="Votre email" required>
+    <button type="submit" class="btn-primary">S'inscrire</button>
+  </form>
+</section>

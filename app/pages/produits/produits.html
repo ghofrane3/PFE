@@ -1,0 +1,114 @@
+<div class="produits-page">
+  <!-- En-tête avec titre -->
+  <header class="page-header">
+    <h1>Notre Collection</h1>
+    <p>Découvrez tous nos vêtements</p>
+  </header>
+
+  <!-- Filtres et recherche -->
+  <div class="filters-section">
+    <div class="search-box">
+      <input type="text" 
+             [(ngModel)]="recherche" 
+             (input)="onRechercheChange()"
+             placeholder="Rechercher un produit...">
+      <span class="search-icon">🔍</span>
+    </div>
+
+    <div class="filters">
+      <div class="filter-group">
+        <label>Catégorie :</label>
+        <div class="category-buttons">
+          @for (cat of categories; track cat) {
+            <button [class.active]="categorieSelectionnee === cat"
+                    (click)="onCategorieChange(cat)">
+              {{ cat }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label>Trier par :</label>
+        <select [(ngModel)]="triSelectionne" (change)="onTriChange(triSelectionne)">
+          @for (option of triOptions; track option) {
+            <option [value]="option">
+              {{ option }}
+            </option>
+          }
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Résultats -->
+  <div class="results-info">
+    <p>{{ produitsFiltres.length }} produit(s) trouvé(s)</p>
+  </div>
+
+  <!-- Liste des produits -->
+  <div class="products-container">
+    @for (produit of produitsFiltres; track produit.id) {
+      <div class="product-item">
+        <div class="product-image">
+          <img [src]="produit.imageUrl" [alt]="produit.nom" onerror="this.src='https://placehold.co/400x300/cccccc/333333?text=Image+non+disponible'">
+          <span class="product-category">{{ produit.categorie.toUpperCase() }}</span>
+          <span class="stock-status" [class.in-stock]="produit.enStock" 
+                [class.out-of-stock]="!produit.enStock">
+            {{ produit.enStock ? '✓ En stock' : '✗ Rupture' }}
+          </span>
+        </div>
+        
+        <div class="product-details">
+          <h3>{{ produit.nom }}</h3>
+          <p class="product-description">{{ produit.description }}</p>
+          
+          <div class="product-specs">
+            <div class="spec">
+              <strong>Taille :</strong>
+              <span>{{ produit.taille.join(', ') }}</span>
+            </div>
+            <div class="spec">
+              <strong>Couleurs :</strong>
+              <div class="color-dots">
+                @for (couleur of produit.couleur; track couleur) {
+                  <span class="color-dot" 
+                        [style.backgroundColor]="getCouleurCode(couleur)">
+                  </span>
+                }
+              </div>
+            </div>
+          </div>
+          
+          <div class="product-price">
+            <span class="price">{{ produit.prix }} €</span>
+            @if (produit.prixPromo) {
+              <span class="discount-price">
+                {{ produit.prixPromo }} €
+              </span>
+            }
+          </div>
+          
+          <div class="product-actions">
+            <button class="btn-details" (click)="voirDetails(produit.id)">
+              Détails
+            </button>
+            <button class="btn-add-to-cart" 
+                    (click)="ajouterAuPanier(produit)"
+                    [disabled]="!produit.enStock">
+              {{ produit.enStock ? 'Ajouter au panier' : 'Rupture' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Message si aucun résultat -->
+  @if (produitsFiltres.length === 0) {
+    <div class="no-results">
+      <p>Aucun produit ne correspond à votre recherche.</p>
+      <button (click)="reinitialiserFiltres()">Réinitialiser les filtres</button>
+    </div>
+  }
+</div>

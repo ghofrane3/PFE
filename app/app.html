@@ -1,0 +1,94 @@
+<header class="main-header">
+  <div class="container">
+    <!-- Logo -->
+    <div class="logo">
+      <h1>FashionStore</h1>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+      <ul>
+        <li><a routerLink="/" routerLinkActive="active">Accueil</a></li>
+        <li><a routerLink="/produits" routerLinkActive="active">Produits</a></li>
+        <li><a href="#">Homme</a></li>
+        <li><a href="#">Femme</a></li>
+        <li><a href="#">Enfant</a></li>
+        <li><a href="#">Promotions</a></li>
+      </ul>
+    </nav>
+
+    <!-- Actions utilisateur -->
+    <div class="user-actions">
+      <button class="icon-btn" title="Rechercher">
+        🔍
+      </button>
+      <button class="icon-btn" title="Compte">
+        👤
+      </button>
+      <button class="icon-btn cart-btn" title="Panier">
+        🛒 <span class="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Contenu principal -->
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+<!-- Pied de page -->
+<footer class="main-footer">
+  <div class="container">
+    <div class="footer-sections">
+      <!-- Informations -->
+      <div class="footer-section">
+        <h3>FashionStore</h3>
+        <p>Votre boutique de vêtements en ligne</p>
+        <p>📞 01 23 45 67 89</p>
+        <p>✉️ contact@fashionstore.com</p>
+      </div>
+
+      <!-- Liens rapides -->
+      <div class="footer-section">
+        <h3>Liens rapides</h3>
+        <ul>
+          <li><a href="#">À propos</a></li>
+          <li><a href="#">Livraison</a></li>
+          <li><a href="#">Retours</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Catégories -->
+      <div class="footer-section">
+        <h3>Catégories</h3>
+        <ul>
+          <li><a href="#">Homme</a></li>
+          <li><a href="#">Femme</a></li>
+          <li><a href="#">Enfant</a></li>
+          <li><a href="#">Accessoires</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="footer-section">
+        <h3>Newsletter</h3>
+        <p>Inscrivez-vous pour nos offres exclusives</p>
+        <form class="footer-newsletter">
+          <input type="email" placeholder="Votre email">
+          <button type="submit">OK</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="copyright">
+      <p>&copy; 2024 FashionStore. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+
+
+
